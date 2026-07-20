@@ -1,0 +1,33 @@
+# Скопируй этот файл в settings.yaml и заполни своими данными.
+# settings.yaml НЕ публикуй и не отправляй никому - там пароль от почты.
+
+email:
+  imap_server: "imap.gmail.com"      # для Gmail. Для Ukr.net: imap.ukr.net, для Outlook: outlook.office365.com
+  imap_port: 993
+  login: "your_email@gmail.com"
+  # Для Gmail нужен НЕ обычный пароль, а "пароль приложения" (App Password):
+  # https://myaccount.google.com/apppasswords
+  password: "APP_PASSWORD_HERE"
+  mailbox: "INBOX"
+  # Ищем только непрочитанные письма с вложением - чтобы не читать всё подряд
+  search_criteria: "UNSEEN"
+
+# Список известных поставщиков. По email-адресу отправителя скрипт понимает,
+# каким "профилем" разбирать таблицу. Если поставщика нет в списке -
+# используется универсальный разбор (parser_type: auto).
+suppliers:
+  - name: "Поставщик 1"
+    sender_email: "orders@postavshik1.ua"
+    parser_type: "auto"     # auto = эвристика + LLM-фолбэк ищет колонки сам
+    site_url: ""            # для будущего парсинга картинок
+
+  - name: "Поставщик 2"
+    sender_email: "invoice@postavshik2.com"
+    parser_type: "auto"
+    site_url: ""
+
+# Наценка по умолчанию, если в накладной нет розничной цены (в процентах)
+default_markup_percent: 30
+
+# Куда складывать готовые файлы для импорта в Торгсофт
+output_dir: "./processed"
